@@ -1,6 +1,16 @@
 # Theater Stage Prototype
 
-Run the stage on a dual-core WEMOS LOLIN32 Lite with only a USB cable. Both simulation flags are enabled in Config.h. The ESP32 performs the real tilt dynamics, 4 x 4 surface generation, calibration and synchronized movement. The serial client supplies Home-relative orientation and receives commanded trajectories. The [MATLAB desktop app](../Theater_Stage_Proto_DesktopApp/README.md) displays commanded positions. The servos provide no physical position feedback.
+รวมจาก Theater Stage Components v2-1 และ Software Components v2/Conductor (TiltGravityConductor คุมด้วยแนวการเอียง) มาจำลองการเชื่อมคลาสของ Theater Stage
+โดยใช้ Serial รับข้อมูลจาก Matab desktop app สมมติเป็นการเคลื่อนไหว orientation ของ wand และสมมติคำสั่งมอเตอร์ขาออกไปพล็อตบน Matlab อีกที 
+
+ใช้ #define SIM_WAND_DATA และ SIM_SERVO_OUTPUT ใน Config.h เพื่อเลือกว่าจะรับส่ง้อมูลทางไหน ให้รันโค้ดเดียวกันทดลองบนคนละฮาร์ดแวร์ได้
+
+คลาสใน Theater Stage Components v2-1 ได้มีการแก้ (forward refactor) ต่างไปจากต้นฉบับของกริช แต่อัลกอริทึมกับชื่อหลักๆ ยังคงให้สอดคล้องกัน
+
+ดูการใช้รันคุมเซอร์โว และจูนปรับค่าพฤติกรรมของ Conductor ที่ [Teammate guide to physical servos and valley tuning](#teammate-guide-to-physical-servos-and-valley-tuning)
+
+
+Run the stage on a dual-core WEMOS LOLIN32 (/ หรือ ESP32S3 N16R8) Lite with only a USB cable. Both simulation flags are enabled in Config.h. The ESP32 performs the real tilt dynamics, 4 x 4 surface generation, calibration and synchronized movement. The serial client supplies Home-relative orientation and receives commanded trajectories. The [MATLAB desktop app](../Theater_Stage_Proto_DesktopApp/README.md) displays commanded positions. The servos provide no physical position feedback.
 
 ## Build and run
 
